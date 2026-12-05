@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a56">
+  <meta name="description" content="SMART SCHOOL - Plateforme de gestion scolaire multi-établissements.">
+  <title>SMART SCHOOL | Gestion scolaire</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+
+  <style>
+    :root {
+      --ss-navy: #102a56;
+      --ss-blue: #1769aa;
+      --ss-cyan: #23b7c7;
+      --ss-bg: #f4f7fb;
+      --ss-text: #1c2b3a;
+    }
+    body { background: var(--ss-bg); color: var(--ss-text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .navbar { background: var(--ss-navy); }
+    .brand-mark {
+      width: 40px; height: 40px; display: inline-grid; place-items: center;
+      border-radius: 12px; color: white; font-weight: 800;
+      background: linear-gradient(135deg, var(--ss-cyan), var(--ss-blue));
+    }
+    .hero {
+      color: #fff; border-radius: 26px; overflow: hidden;
+      background: radial-gradient(circle at 85% 15%, rgba(35,183,199,.35), transparent 28%),
+                  linear-gradient(120deg, #102a56, #1769aa);
+    }
+    .hero-panel { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18); }
+    .soft-card { border: 0; border-radius: 18px; box-shadow: 0 8px 28px rgba(16,42,86,.07); }
+    .section-title { color: var(--ss-navy); font-weight: 750; }
+    .btn-primary { background: var(--ss-blue); border-color: var(--ss-blue); }
+    .btn-primary:hover { background: var(--ss-navy); border-color: var(--ss-navy); }
+    .form-control, .form-select { min-height: 46px; border-radius: 11px; }
+    .form-control:focus { border-color: var(--ss-cyan); box-shadow: 0 0 0 .2rem rgba(35,183,199,.15); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .stat-number { color: var(--ss-navy); font-size: 1.8rem; font-weight: 800; }
+    .muted-icon { width: 44px; height: 44px; display:grid; place-items:center; border-radius:14px; background:#e8f3fb; color:var(--ss-blue); font-size:1.25rem; }
+    footer { color: #66788a; }
+    .small-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #718096; font-weight: 700; }
+    @media (max-width: 576px) {
+      .hero { border-radius: 18px; }
+      .hero h1 { font-size: 2rem; }
+      .container { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#" data-view="home">
+      <span class="brand-mark">SS</span>
+      <span>SMART SCHOOL</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link active" href="#" data-view="home">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features" data-view="home">Fonctionnalités</a></li>
+        <li class="nav-item" id="navLogin"><a class="nav-link" href="#" data-view="login">Connexion</a></li>
+        <li class="nav-item" id="navSignup"><a class="btn btn-light btn-sm px-3" href="#" data-view="signup">Créer un compte</a></li>
+        <li class="nav-item d-none" id="navDashboard"><a class="nav-link" href="#" data-view="dashboard">Mon espace</a></li>
+        <li class="nav-item d-none" id="navLogout"><button class="btn btn-outline-light btn-sm" id="logoutBtn">Déconnexion</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 py-lg-5">
+  <div id="globalAlert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+  <section id="homeView" class="view active">
+    <div class="hero p-4 p-md-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill text-bg-info mb-3">Plateforme scolaire numérique</span>
+          <h1 class="display-5 fw-bold mb-3">Une gestion scolaire plus simple, plus claire et mieux organisée.</h1>
+          <p class="lead text-white-50 mb-4">SMART SCHOOL accompagne les établissements, les équipes administratives et les apprenants dans le suivi de la vie scolaire.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-light btn-lg" data-view="login">Accéder à mon espace</button>
+            <button class="btn btn-outline-light btn-lg" data-view="signup">Créer un compte</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-panel rounded-4 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="brand-mark">SS</div>
+              <div><div class="fw-bold">SMART SCHOOL</div><div class="small text-white-50">Espace numérique centralisé</div></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-6"><div class="bg-white bg-opacity-10 rounded-3 p-3"><div class="fs-3">🏫</div><div class="fw-semibold">Établissements</div></div></div>
+              <div class="col-6"><div class="bg-white bg-opacity-10 rounded-3 p-3"><div class="fs-3">🎓</div><div class="fw-semibold">Apprenants</div></div></div>
+              <div class="col-6"><div class="bg-white bg-opacity-10 rounded-3 p-3"><div class="fs-3">📚</div><div class="fw-semibold">Suivi scolaire</div></div></div>
+              <div class="col-6"><div class="bg-white bg-opacity-10 rounded-3 p-3"><div class="fs-3">🔐</div><div class="fw-semibold">Accès sécurisé</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="features" class="mb-5">
+      <div class="text-center mb-4">
+        <div class="small-label">Une plateforme évolutive</div>
+        <h2 class="section-title">Les principaux modules</h2>
+        <p class="text-secondary">Les modules seront activés progressivement selon les règles de sécurité de la base Supabase.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="card soft-card h-100 p-3"><div class="muted-icon mb-3">🏫</div><h5>Établissements</h5><p class="text-secondary small mb-0">Organisation multi-établissements et années scolaires.</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card soft-card h-100 p-3"><div class="muted-icon mb-3">👨‍🎓</div><h5>Élèves</h5><p class="text-secondary small mb-0">Dossiers, inscriptions et informations scolaires.</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card soft-card h-100 p-3"><div class="muted-icon mb-3">📄</div><h5>Documents</h5><p class="text-secondary small mb-0">Pièces justificatives conservées dans un stockage privé.</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card soft-card h-100 p-3"><div class="muted-icon mb-3">📊</div><h5>Suivi scolaire</h5><p class="text-secondary small mb-0">Préparation des futurs modules de notes et bulletins.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card soft-card p-4 p-md-5 text-center">
+      <h2 class="section-title">Accédez à votre espace SMART SCHOOL</h2>
+      <p class="text-secondary">La connexion utilise votre compte sécurisé Supabase.</p>
+      <div class="d-flex justify-content-center flex-wrap gap-2">
+        <button class="btn btn-primary px-4" data-view="login">Se connecter</button>
+        <button class="btn btn-outline-primary px-4" data-view="signup">Créer un compte</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="loginView" class="view">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="card soft-card p-4 p-md-5">
+          <div class="text-center mb-4"><div class="brand-mark mx-auto mb-3">SS</div><h2 class="section-title">Connexion</h2><p class="text-secondary">Accédez à votre espace personnel.</p></div>
+          <form id="loginForm">
+            <div class="mb-3"><label class="form-label" for="loginEmail">Adresse e-mail</label><input class="form-control" id="loginEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+            <div class="mb-3"><label class="form-label" for="loginPassword">Mot de passe</label><div class="input-group"><input class="form-control" id="loginPassword" type="password" autocomplete="current-password" required minlength="6"><button class="btn btn-outline-secondary" type="button" data-toggle-password="loginPassword">Afficher</button></div></div>
+            <div class="d-grid gap-2"><button class="btn btn-primary btn-lg" type="submit" id="loginSubmit">Se connecter</button><button class="btn btn-link" type="button" id="forgotBtn">Mot de passe oublié ?</button></div>
+          </form>
+          <p class="text-center text-secondary small mt-3 mb-0">Pas encore de compte ? <a href="#" data-view="signup">Créer un compte</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signupView" class="view">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card soft-card p-4 p-md-5">
+          <div class="text-center mb-4"><div class="brand-mark mx-auto mb-3">SS</div><h2 class="section-title">Créer un compte</h2><p class="text-secondary">Créez votre accès avec une adresse e-mail valide.</p></div>
+          <form id="signupForm">
+            <div class="mb-3"><label class="form-label" for="signupName">Nom complet</label><input class="form-control" id="signupName" type="text" autocomplete="name" required maxlength="120" placeholder="Votre nom complet"></div>
+            <div class="mb-3"><label class="form-label" for="signupEmail">Adresse e-mail</label><input class="form-control" id="signupEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+            <div class="mb-3"><label class="form-label" for="signupPassword">Mot de passe</label><div class="input-group"><input class="form-control" id="signupPassword" type="password" autocomplete="new-password" required minlength="8"><button class="btn btn-outline-secondary" type="button" data-toggle-password="signupPassword">Afficher</button></div><div class="form-text">Au moins 8 caractères.</div></div>
+            <div class="mb-3"><label class="form-label" for="signupPassword2">Confirmer le mot de passe</label><input class="form-control" id="signupPassword2" type="password" autocomplete="new-password" required minlength="8"></div>
+            <div class="alert alert-info small">La création d'un compte ne donne pas automatiquement un rôle d'administrateur. Les rôles sont attribués de manière contrôlée dans Supabase.</div>
+            <div class="d-grid"><button class="btn btn-primary btn-lg" type="submit" id="signupSubmit">Créer mon compte</button></div>
+          </form>
+          <p class="text-center text-secondary small mt-3 mb-0">Vous avez déjà un compte ? <a href="#" data-view="login">Se connecter</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboardView" class="view">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div><div class="small-label">Espace sécurisé</div><h2 class="section-title mb-1">Tableau de bord</h2><div class="text-secondary" id="welcomeText">Chargement du compte…</div></div>
+      <span class="badge rounded-pill text-bg-primary px-3 py-2" id="roleBadge">Compte connecté</span>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><div class="card soft-card p-3 h-100"><div class="small-label">Compte</div><div class="fw-bold mt-2" id="profileEmail">—</div><div class="text-secondary small">Adresse de connexion</div></div></div>
+      <div class="col-md-4"><div class="card soft-card p-3 h-100"><div class="small-label">Rôle global</div><div class="fw-bold mt-2" id="profileRole">—</div><div class="text-secondary small">Défini dans le profil Supabase</div></div></div>
+      <div class="col-md-4"><div class="card soft-card p-3 h-100"><div class="small-label">Dossier élève</div><div class="fw-bold mt-2" id="studentCount">—</div><div class="text-secondary small">Dossiers visibles selon les règles RLS</div></div></div>
+    </div>
+    <div class="card soft-card p-3 p-md-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div><h4 class="section-title mb-1">Dossiers des élèves accessibles</h4><p class="text-secondary small mb-0">Les données affichées dépendent des autorisations de votre compte.</p></div>
+        <button class="btn btn-outline-primary btn-sm" id="refreshStudents">Actualiser</button>
+      </div>
+      <div id="studentsMessage" class="alert alert-light border">Chargement des dossiers…</div>
+      <div class="table-responsive d-none" id="studentsTableWrap">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Nom</th><th>Prénom</th><th>Établissement (ID)</th><th>Créé le</th></tr></thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert alert-warning mt-4 small mb-0"><strong>Note :</strong> cet écran est la première base fonctionnelle. Les formulaires d'inscription scolaire, la gestion des établissements, les notes, les paiements et les bulletins seront ajoutés après validation des schémas et des autorisations correspondantes.</div>
+  </section>
+</main>
+
+<footer class="container py-4 text-center small">
+  <div class="fw-semibold">SMART SCHOOL</div>
+  <div>Plateforme de gestion scolaire • Version initiale</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+<script>
+/*
+  CONFIGURATION SMART SCHOOL
+  Remplacez uniquement les deux valeurs ci-dessous par les informations
+  de votre projet SMART SCHOOL dans Supabase.
+  Utilisez la clé publishable (sb_publishable_...) ou anon publique.
+  N'utilisez JAMAIS la clé service_role ou une clé secrète dans ce fichier.
+*/
+const SUPABASE_URL = "https://labqarfdtfcbjplqkyys.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable__8lm0e_a53d0lnLv11b0vw_q0770Oyd";
+
+let supabaseClient = null;
+let currentUser = null;
+let currentProfile = null;
+
+const views = ["home", "login", "signup", "dashboard"];
+function showView(name) {
+  views.forEach(v => {
+    document.getElementById(v + "View").classList.toggle("active", v === name);
+  });
+  document.querySelectorAll("[data-view]").forEach(el => {
+    if (el.classList.contains("nav-link")) el.classList.toggle("active", el.dataset.view === name);
+  });
+  const nav = document.getElementById("mainNav");
+  if (nav.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function showAlert(message, type = "info") {
+  const el = document.getElementById("globalAlert");
+  el.className = "alert alert-" + type;
+  el.textContent = message;
+  el.classList.remove("d-none");
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function clearAlert() {
+  const el = document.getElementById("globalAlert");
+  el.classList.add("d-none");
+  el.textContent = "";
+}
+function setBusy(buttonId, busy, busyText = "Patientez…") {
+  const button = document.getElementById(buttonId);
+  if (!button) return;
+  if (busy) {
+    button.dataset.originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = busyText;
+  } else {
+    button.disabled = false;
+    button.textContent = button.dataset.originalText || button.textContent;
+  }
+}
+function setAuthenticatedUI(isAuthenticated) {
+  document.getElementById("navLogin").classList.toggle("d-none", isAuthenticated);
+  document.getElementById("navSignup").classList.toggle("d-none", isAuthenticated);
+  document.getElementById("navDashboard").classList.toggle("d-none", !isAuthenticated);
+  document.getElementById("navLogout").classList.toggle("d-none", !isAuthenticated);
+}
+function readableError(error) {
+  const msg = error && error.message ? error.message : String(error || "Erreur inconnue");
+  return msg;
+}
+function initializeSupabase() {
+  if (SUPABASE_URL.startsWith("COLLER_ICI") || SUPABASE_PUBLIC_KEY.startsWith("COLLER_ICI")) {
+    showAlert("Le fichier est prêt. Il reste à renseigner l’URL du projet SMART SCHOOL et sa clé publique Supabase avant de pouvoir se connecter.", "warning");
+    return false;
+  }
+  if (!window.supabase || !window.supabase.createClient) {
+    showAlert("La bibliothèque Supabase n’a pas pu être chargée. Vérifiez votre connexion Internet puis rechargez la page.", "danger");
+    return false;
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY, {
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+  });
+  return true;
+}
+
+document.addEventListener("click", (event) => {
+  const viewLink = event.target.closest("[data-view]");
+  if (viewLink) {
+    event.preventDefault();
+    showView(viewLink.dataset.view);
+  }
+  const toggle = event.target.closest("[data-toggle-password]");
+  if (toggle) {
+    const input = document.getElementById(toggle.dataset.togglePassword);
+    if (input) {
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      toggle.textContent = reveal ? "Masquer" : "Afficher";
+    }
+  }
+});
+
+document.getElementById("signupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearAlert();
+  if (!supabaseClient) return showAlert("Configurez d'abord Supabase dans le fichier index.html.", "warning");
+  const fullName = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("signupPassword2").value;
+  if (password !== confirm) return showAlert("Les deux mots de passe ne correspondent pas.", "danger");
+  if (password.length < 8) return showAlert("Le mot de passe doit contenir au moins 8 caractères.", "danger");
+  setBusy("signupSubmit", true, "Création…");
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email, password, options: { data: { full_name: fullName } }
+    });
+    if (error) throw error;
+    if (data.session) {
+      currentUser = data.user;
+      await loadDashboard();
+      showView("dashboard");
+      showAlert("Compte créé et connecté. Vérifiez également votre boîte e-mail si une confirmation est demandée.", "success");
+    } else {
+      showAlert("Demande d'inscription envoyée. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.", "success");
+      showView("login");
+    }
+  } catch (error) {
+    showAlert("Inscription impossible : " + readableError(error), "danger");
+  } finally {
+    setBusy("signupSubmit", false);
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearAlert();
+  if (!supabaseClient) return showAlert("Configurez d'abord Supabase dans le fichier index.html.", "warning");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  setBusy("loginSubmit", true, "Connexion…");
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    currentUser = data.user;
+    await loadDashboard();
+    showView("dashboard");
+    showAlert("Connexion réussie.", "success");
+  } catch (error) {
+    showAlert("Connexion impossible : " + readableError(error), "danger");
+  } finally {
+    setBusy("loginSubmit", false);
+  }
+});
+
+document.getElementById("forgotBtn").addEventListener("click", async () => {
+  clearAlert();
+  if (!supabaseClient) return showAlert("Configurez d'abord Supabase dans le fichier index.html.", "warning");
+  const email = document.getElementById("loginEmail").value.trim();
+  if (!email) {
+    showAlert("Saisissez d'abord votre adresse e-mail dans le champ de connexion.", "warning");
+    document.getElementById("loginEmail").focus();
+    return;
+  }
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) throw error;
+    showAlert("Si cette adresse est enregistrée, un e-mail de réinitialisation lui sera envoyé. Vérifiez aussi les courriers indésirables.", "success");
+  } catch (error) {
+    showAlert("Demande impossible : " + readableError(error), "danger");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if (!supabaseClient) return;
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) return showAlert("Déconnexion impossible : " + readableError(error), "danger");
+  currentUser = null;
+  currentProfile = null;
+  setAuthenticatedUI(false);
+  showView("home");
+  showAlert("Vous êtes déconnecté.", "success");
+});
+
+async function loadDashboard() {
+  if (!currentUser || !supabaseClient) return;
+  document.getElementById("welcomeText").textContent = "Chargement du profil…";
+  document.getElementById("profileEmail").textContent = currentUser.email || "—";
+  let profile = null;
+  const profileResult = await supabaseClient
+    .from("profiles")
+    .select("id,email,full_name,global_role")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (profileResult.error) {
+    document.getElementById("profileRole").textContent = "Profil non chargé";
+    document.getElementById("welcomeText").textContent = currentUser.email || "Compte connecté";
+    showAlert("Connexion active, mais lecture du profil impossible : " + readableError(profileResult.error), "warning");
+  } else {
+    profile = profileResult.data;
+    currentProfile = profile;
+    const displayName = (profile && profile.full_name) || currentUser.user_metadata?.full_name || currentUser.email || "Utilisateur";
+    const role = (profile && profile.global_role) || "user";
+    document.getElementById("welcomeText").textContent = "Bienvenue, " + displayName;
+    document.getElementById("profileRole").textContent = role;
+    document.getElementById("roleBadge").textContent = role === "super_admin" ? "Super administrateur" : "Compte utilisateur";
+  }
+  await loadStudents();
+  setAuthenticatedUI(true);
+}
+
+async function loadStudents() {
+  const message = document.getElementById("studentsMessage");
+  const wrap = document.getElementById("studentsTableWrap");
+  const body = document.getElementById("studentsTableBody");
+  message.classList.remove("d-none");
+  wrap.classList.add("d-none");
+  body.innerHTML = "";
+  message.textContent = "Chargement des dossiers…";
+  const { data, error } = await supabaseClient
+    .from("students")
+    .select("id,first_name,last_name,school_id,created_at")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    document.getElementById("studentCount").textContent = "Indisponible";
+    message.className = "alert alert-warning";
+    message.textContent = "Les dossiers ne peuvent pas être affichés avec les autorisations actuelles : " + readableError(error);
+    return;
+  }
+  const rows = data || [];
+  document.getElementById("studentCount").textContent = String(rows.length);
+  if (!rows.length) {
+    message.className = "alert alert-light border";
+    message.textContent = "Aucun dossier d’élève n’est encore enregistré. C’est normal tant que les inscriptions ne sont pas ouvertes.";
+    return;
+  }
+  rows.forEach(student => {
+    const tr = document.createElement("tr");
+    const values = [
+      student.last_name || "—",
+      student.first_name || "—",
+      student.school_id || "—",
+      student.created_at ? new Date(student.created_at).toLocaleDateString("fr-FR") : "—"
+    ];
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  message.classList.add("d-none");
+  wrap.classList.remove("d-none");
+}
+
+document.getElementById("refreshStudents").addEventListener("click", loadStudents);
+
+async function restoreSession() {
+  if (!initializeSupabase()) return;
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    showAlert("Impossible de vérifier la session : " + readableError(error), "warning");
+    return;
+  }
+  if (data.session?.user) {
+    currentUser = data.session.user;
+    await loadDashboard();
+    showView("dashboard");
+  }
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session?.user) {
+      currentUser = session.user;
+      setAuthenticatedUI(true);
+    } else {
+      currentUser = null;
+      currentProfile = null;
+      setAuthenticatedUI(false);
+    }
+  });
+}
+
+restoreSession();
+</script>
+</body>
+</html>
